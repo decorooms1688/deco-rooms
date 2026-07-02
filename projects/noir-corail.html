@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Noir & Corail — DECOROOMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#080A0F;color:#EEE8F0;overflow-x:hidden}
+img{display:block;width:100%} a{text-decoration:none;color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 48px;background:rgba(8,10,15,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav-back{display:flex;align-items:center;gap:8px;font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:rgba(238,232,240,.4);transition:color .3s}
+.nav-back:hover{color:#fff}
+.nav-back svg{width:16px;height:16px}
+nav img{height:52px;width:auto}
+.nav-cta{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  color:#fff;border:1px solid rgba(255,255,255,.3);padding:8px 20px;transition:background .3s}
+.nav-cta:hover{background:rgba(255,255,255,.08)}
+.hero{position:relative;height:100vh;overflow:hidden;display:flex;align-items:flex-end}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 2s cubic-bezier(.25,.1,.25,1)}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover}
+.hero-ov{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,10,15,.92) 0%,rgba(8,10,15,.25) 55%,rgba(8,10,15,.1) 100%)}
+.hero-c{position:relative;z-index:1;padding:0 48px 58px;width:100%;
+  display:flex;justify-content:space-between;align-items:flex-end}
+.tag{font-size:.67rem;letter-spacing:.28em;text-transform:uppercase;
+  color:rgba(238,232,240,.38);margin-bottom:14px}
+.hero-title{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(2.8rem,7vw,6rem);font-weight:300;font-style:italic;
+  line-height:1.04;color:#fff;margin-bottom:8px}
+.hero-sub{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.05rem;
+  font-weight:300;color:rgba(238,232,240,.48);letter-spacing:.08em}
+.hero-right{text-align:right;display:flex;flex-direction:column;gap:6px;
+  color:rgba(238,232,240,.35);font-size:.75rem;letter-spacing:.1em}
+.hero-right span{color:rgba(238,232,240,.75)}
+.dots{position:absolute;bottom:26px;left:48px;z-index:3;display:flex;gap:7px}
+.dot{width:20px;height:2px;background:rgba(255,255,255,.2);cursor:pointer;
+  transition:background .3s,width .35s}
+.dot.active{background:#fff;width:36px}
+.scroll-h{position:absolute;bottom:26px;right:48px;z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  color:rgba(255,255,255,.26);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase}
+.sh-l{width:1px;height:42px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}
+.sh-l::after{content:'';position:absolute;top:-100%;width:100%;height:100%;
+  background:#fff;animation:sa 2s 1.2s infinite}
+@keyframes sa{to{top:100%}}
+.about-p{display:grid;grid-template-columns:1fr 1fr;gap:80px;
+  align-items:center;padding:96px 48px;background:#080A0F}
+.al{font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(238,232,240,.28);margin-bottom:18px}
+.at{font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:300;line-height:1.2;
+  margin-bottom:26px;color:#fff}
+.ab{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08rem;
+  font-weight:300;line-height:1.8;color:rgba(238,232,240,.52)}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.spec{border-top:1px solid rgba(255,255,255,.06);padding-top:18px}
+.spec-l{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(238,232,240,.26);margin-bottom:5px}
+.spec-v{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;color:#fff}
+.gallery{padding:0 48px 96px;background:#080A0F}
+.gl{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(238,232,240,.26);margin-bottom:36px;padding-top:56px;
+  border-top:1px solid rgba(255,255,255,.05)}
+.gg{display:grid;gap:8px;grid-template-columns:repeat(12,1fr)}
+.gcard{position:relative;overflow:hidden;cursor:pointer}
+.gcard.wide{grid-column:span 12;height:52vw;max-height:580px}
+.gcard.half{grid-column:span 6;height:42vw;max-height:480px}
+.gcard.third{grid-column:span 4;height:52vw;max-height:500px}
+.gcard img{width:100%;height:100%;object-fit:cover;
+  transition:transform .95s cubic-bezier(.25,.1,.25,1)}
+.gcard:hover img{transform:scale(1.04)}
+#lb{display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(8,10,15,.97);align-items:center;justify-content:center;flex-direction:column}
+#lb.open{display:flex}
+#lb-img{max-height:90vh;max-width:94vw;object-fit:contain;width:auto}
+.lx{position:absolute;top:22px;right:28px;font-size:2rem;
+  color:rgba(255,255,255,.38);cursor:pointer;transition:color .2s;line-height:1}
+.lx:hover{color:#fff}
+.lb-arr{position:absolute;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:rgba(255,255,255,.35);font-size:2.4rem;padding:20px;transition:color .2s}
+.lb-arr:hover{color:#fff}
+.lb-arr.prev{left:12px}
+.lb-arr.next{right:12px}
+footer{padding:48px;border-top:1px solid rgba(255,255,255,.06);
+  display:flex;justify-content:space-between;align-items:center}
+.f-copy{font-size:.7rem;letter-spacing:.1em;color:rgba(238,232,240,.24)}
+.f-back{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+  color:rgba(238,232,240,.38);display:flex;align-items:center;gap:8px;transition:color .3s}
+.f-back:hover{color:#fff}
+@media(max-width:768px){
+  nav{padding:12px 20px}
+  .hero-c{padding:0 20px 44px;flex-direction:column;align-items:flex-start;gap:16px}
+  .hero-right{text-align:left}
+  .about-p{grid-template-columns:1fr;gap:44px;padding:60px 20px}
+  .gallery{padding:0 20px 60px}
+  .gg{grid-template-columns:1fr}
+  .gcard.wide,.gcard.half,.gcard.third{grid-column:span 1;height:72vw;max-height:none}
+  footer{padding:32px 20px;flex-direction:column;gap:16px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html#portfolio" class="nav-back">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Портфолио
+  </a>
+  <a href="../index.html"><img src="../images/brand/logo-nav.png" alt="DECOROOMS"></a>
+  <a href="../index.html#contact" class="nav-cta">Связаться</a>
+</nav>
+
+<section class="hero">
+  <div class="slides" id="slides">
+    <div class="slide active"><img src="../images/projects/noir-corail/img-01.jpg" alt="Noir & Corail"></div>
+    <div class="slide"><img src="../images/projects/noir-corail/img-04.jpg" alt="Noir & Corail"></div>
+    <div class="slide"><img src="../images/projects/noir-corail/img-07.jpg" alt="Noir & Corail"></div>
+    <div class="slide"><img src="../images/projects/noir-corail/img-03.jpg" alt="Noir & Corail"></div>
+  </div>
+  <div class="hero-ov"></div>
+  <div class="hero-c">
+    <div>
+      <div class="tag">DECOROOMS · ПРОЕКТ</div>
+      <h1 class="hero-title">Noir & Corail</h1>
+      <div class="hero-sub">Чёрное и коралловое · Dark Contemporary</div>
+    </div>
+    <div class="hero-right">
+      <div>Стиль <span>Dark Contemporary</span></div>
+      <div>Локация <span>ЖК «Prime Park»</span></div>
+      <div>Площадь <span>70 м²</span></div>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="scroll-h"><span>Смотреть</span><div class="sh-l"></div></div>
+</section>
+
+<section class="about-p">
+  <div>
+    <div class="al">О проекте</div>
+    <h2 class="at">Коралловый огонь в чёрном пространстве</h2>
+    <p class="ab">Дерзкое сочетание угольно-чёрных поверхностей и насыщенного кораллового цвета создаёт пространство с характером. Встроенные ниши с подсветкой, тектурные стены и лаконичная мебель — всё работает на единый образ.</p>
+  </div>
+  <div class="specs">
+    <div class="spec"><div class="spec-l">Стиль</div><div class="spec-v">Dark Contemporary</div></div>
+    <div class="spec"><div class="spec-l">Площадь</div><div class="spec-v">70 м²</div></div>
+    <div class="spec"><div class="spec-l">Локация</div><div class="spec-v">ЖК «Prime Park»</div></div>
+    <div class="spec"><div class="spec-l">Год</div><div class="spec-v">2024</div></div>
+  </div>
+</section>
+
+<section class="gallery">
+  <div class="gl">Галерея проекта</div>
+  <div class="gg">
+    <div class="gcard wide" onclick="openLb(0)"><img src="../images/projects/noir-corail/img-01.jpg" alt="Гостиная"></div>
+    <div class="gcard half" onclick="openLb(1)"><img src="../images/projects/noir-corail/img-04.jpg" alt="ТВ-зона"></div>
+    <div class="gcard half" onclick="openLb(2)"><img src="../images/projects/noir-corail/img-08.jpg" alt="Диван"></div>
+    <div class="gcard third" onclick="openLb(3)"><img src="../images/projects/noir-corail/img-03.jpg" alt="Кухня"></div>
+    <div class="gcard third" onclick="openLb(4)"><img src="../images/projects/noir-corail/img-06.jpg" alt="Кухня детали"></div>
+    <div class="gcard third" onclick="openLb(5)"><img src="../images/projects/noir-corail/img-05.jpg" alt="Декор"></div>
+    <div class="gcard half" onclick="openLb(6)"><img src="../images/projects/noir-corail/img-02.jpg" alt="Обеденная зона"></div>
+    <div class="gcard half" onclick="openLb(7)"><img src="../images/projects/noir-corail/img-07.jpg" alt="Вид из окна"></div>
+  </div>
+</section>
+
+<div id="lb">
+  <span class="lx" onclick="closeLb()">×</span>
+  <button class="lb-arr prev" onclick="lbNav(-1)">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-arr next" onclick="lbNav(1)">›</button>
+</div>
+
+<footer>
+  <span class="f-copy">© 2024 DECOROOMS Interior Design Studio</span>
+  <a href="../index.html#portfolio" class="f-back">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Все проекты
+  </a>
+</footer>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const dotsC=document.getElementById('dots');
+let cur=0,timer;
+slides.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsC.appendChild(d);
+});
+function goTo(n){
+  slides[cur].classList.remove('active');
+  dotsC.children[cur].classList.remove('active');
+  cur=n;
+  slides[cur].classList.add('active');
+  dotsC.children[cur].classList.add('active');
+  clearInterval(timer);
+  timer=setInterval(next,5000);
+}
+function next(){goTo((cur+1)%slides.length)}
+timer=setInterval(next,5000);
+
+const imgs=[
+  '../images/projects/noir-corail/img-01.jpg',
+  '../images/projects/noir-corail/img-04.jpg',
+  '../images/projects/noir-corail/img-08.jpg',
+  '../images/projects/noir-corail/img-03.jpg',
+  '../images/projects/noir-corail/img-06.jpg',
+  '../images/projects/noir-corail/img-05.jpg',
+  '../images/projects/noir-corail/img-02.jpg',
+  '../images/projects/noir-corail/img-07.jpg',
+];
+let lbCur=0;
+function openLb(i){lbCur=i;document.getElementById('lb-img').src=imgs[i];document.getElementById('lb').classList.add('open')}
+function closeLb(){document.getElementById('lb').classList.remove('open')}
+function lbNav(d){lbCur=(lbCur+d+imgs.length)%imgs.length;document.getElementById('lb-img').src=imgs[lbCur]}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)closeLb()})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+});
+</script>
+</body>
+</html>
