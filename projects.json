@@ -46,6 +46,17 @@
       "gallery": [
         "/images/uploads/black-pink-8-.jpg"
       ]
+    },
+    {
+      "order": 99,
+      "title": "Minuit Rouge",
+      "cover": "/images/uploads/black-red-8-.jpg",
+      "style": "Noir Minimal",
+      "area": 75,
+      "location": "«Lumière»",
+      "gallery": [
+        "/images/uploads/black-red-1-.jpg"
+      ]
     }
   ]
 }
