@@ -45,7 +45,8 @@
       "location": "ЖК «Prime Park»",
       "gallery": [
         "/images/uploads/black-pink-8-.jpg"
-      ]
+      ],
+      "page": "projects/noir-corail.html"
     },
     {
       "order": 99,
@@ -56,7 +57,8 @@
       "location": "«Lumière»",
       "gallery": [
         "/images/uploads/black-red-2-.jpg"
-      ]
+      ],
+      "page": "projects/minuit-rouge.html"
     }
   ]
 }
