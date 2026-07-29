@@ -6,6 +6,40 @@
 <meta name="description" content="DECOROOMS — Interior Design Studio. Дизайн интерьера и экстерьера в Ташкенте.">
 <title>DECOROOMS — Interior Design Studio · Tashkent</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Josefin+Sans:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10CMS9ZD3B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-10CMS9ZD3B');
+</script>
+<!-- Conversion tracking: Telegram & phone clicks -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href*="t.me/"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'telegram_click', {
+            event_category: 'engagement',
+            event_label: window.location.pathname
+          });
+        }
+      });
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'phone_click', {
+            event_category: 'engagement',
+            event_label: window.location.pathname
+          });
+        }
+      });
+    });
+  });
+</script>
 <style>
 :root{
   --dark:  #440D15;
@@ -539,13 +573,13 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
 <section class="hero">
   <div class="slides" id="slides">
     <div class="slide active"><img src="images/slider/01-black-red.jpg" alt="Black & Red Interior"></div>
-    <div class="slide"><img src="images/slider/02-geofizika-1.png" alt="Geofizika Bedroom"></div>
-    <div class="slide"><img src="images/slider/03-geofizika-2.png" alt="Geofizika Living Room"></div>
-    <div class="slide"><img src="images/slider/04-klassika-1.png" alt="Klassika Dining"></div>
-    <div class="slide"><img src="images/slider/05-klassika-2.png" alt="Klassika Bedroom"></div>
-    <div class="slide"><img src="images/slider/06-klassika-3.png" alt="Klassika Master Bedroom"></div>
-    <div class="slide"><img src="images/slider/07-parkentskiy.png" alt="Parkentskiy Living Room"></div>
-    <div class="slide"><img src="images/slider/08-parkwood.png" alt="Parkwood Interior"></div>
+    <div class="slide"><img src="images/slider/02-geofizika-1.jpg" alt="Geofizika Bedroom"></div>
+    <div class="slide"><img src="images/slider/03-geofizika-2.jpg" alt="Geofizika Living Room"></div>
+    <div class="slide"><img src="images/slider/04-klassika-1.jpg" alt="Klassika Dining"></div>
+    <div class="slide"><img src="images/slider/05-klassika-2.jpg" alt="Klassika Bedroom"></div>
+    <div class="slide"><img src="images/slider/06-klassika-3.jpg" alt="Klassika Master Bedroom"></div>
+    <div class="slide"><img src="images/slider/07-parkentskiy.jpg" alt="Parkentskiy Living Room"></div>
+    <div class="slide"><img src="images/slider/08-parkwood.jpg" alt="Parkwood Interior"></div>
   </div>
   <div class="hero-ov"></div>
   <div class="hero-c">
