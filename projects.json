@@ -7,7 +7,8 @@
       "area": 380,
       "location": "",
       "order": 1,
-      "page": "projects/residence-doree.html"
+      "page": "projects/residence-doree.html",
+      "category": "house"
     },
     {
       "title": "Lumière Naturelle",
@@ -16,7 +17,8 @@
       "area": 107,
       "location": "ЖК Parkwood",
       "order": 2,
-      "page": "projects/lumiere-naturelle.html"
+      "page": "projects/lumiere-naturelle.html",
+      "category": "apartment"
     },
     {
       "title": "Bois & Lumière",
@@ -25,7 +27,8 @@
       "area": 70,
       "location": "Nova Stroy",
       "order": 3,
-      "page": "projects/bois-lumiere.html"
+      "page": "projects/bois-lumiere.html",
+      "category": "apartment"
     },
     {
       "title": "Constellation",
@@ -34,7 +37,8 @@
       "area": 285,
       "location": "New Town",
       "order": 4,
-      "page": "projects/constellation.html"
+      "page": "projects/constellation.html",
+      "category": "house"
     },
     {
       "order": 99,
@@ -46,7 +50,8 @@
       "gallery": [
         "/images/uploads/black-pink-8-.jpg"
       ],
-      "page": "projects/noir-corail.html"
+      "page": "projects/noir-corail.html",
+      "category": "apartment"
     },
     {
       "order": 99,
@@ -58,7 +63,8 @@
       "gallery": [
         "/images/uploads/black-red-2-.jpg"
       ],
-      "page": "projects/minuit-rouge.html"
+      "page": "projects/minuit-rouge.html",
+      "category": "apartment"
     }
   ]
 }

@@ -630,9 +630,7 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
       <a href="https://t.me/+998903533933" class="iv-cta" data-ru="Обсудить проект" data-uz="Loyihani muhokama qilish" data-en="Discuss your project">Обсудить проект</a>
     </div>
     <div class="iv-player reveal" id="ivPlayer">
-      <video id="ivVideo" autoplay muted loop playsinline preload="auto" poster="videos/intro-poster.jpg" aria-label="DECOROOMS — видео о студии">
-        <source src="videos/intro.mp4" type="video/mp4">
-      </video>
+      <video id="ivVideo" muted loop playsinline preload="none" poster="videos/intro-poster.jpg" aria-label="DECOROOMS — видео о студии"></video>
       <button type="button" class="iv-sound" id="ivSound">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path class="x" d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg>
         <span class="off" data-ru="Включить звук" data-uz="Ovozni yoqish" data-en="Turn sound on">Включить звук</span>
@@ -645,8 +643,11 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
 (function(){
   var v=document.getElementById('ivVideo'),box=document.getElementById('ivPlayer'),b=document.getElementById('ivSound');
   if(!v||!b)return;
-  var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  var loaded=false;
+  function load(){if(loaded)return;loaded=true;v.src=window.innerWidth<900?'videos/intro-720.mp4':'videos/intro.mp4';v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){load();io.disconnect();}},{rootMargin:'300px'});io.observe(box);}else load();
   b.addEventListener('click',function(){
+    load();
     if(v.muted){v.muted=false;v.currentTime=0;box.classList.add('sound');}
     else{v.muted=true;box.classList.remove('sound');}
     var q=v.play(); if(q&&q.catch)q.catch(function(){});
@@ -858,25 +859,44 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
 
 <!-- ═══════════════════ PORTFOLIO ═══════════════════ -->
 <section class="portfolio" id="portfolio">
-  <div class="sh reveal" style="justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
-    <div style="display:flex;align-items:baseline;gap:18px">
-      <span class="sl sl-d" data-ru="Портфолио" data-uz="Portfolio" data-en="Portfolio">Портфолио</span>
-      <h2 class="st st-d" data-ru="Наши проекты" data-uz="Loyihalarimiz" data-en="Our Projects">Наши проекты</h2>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="projects/residence-doree.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(26,5,8,.5);border:1px solid rgba(26,5,8,.2);padding:6px 14px;transition:all .3s;text-decoration:none" onmouseover="this.style.color='#440D15';this.style.borderColor='#440D15'" onmouseout="this.style.color='rgba(26,5,8,.5)';this.style.borderColor='rgba(26,5,8,.2)'">
-        Résidence Dorée <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="projects/lumiere-naturelle.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(26,5,8,.5);border:1px solid rgba(26,5,8,.2);padding:6px 14px;transition:all .3s;text-decoration:none" onmouseover="this.style.color='#440D15';this.style.borderColor='#440D15'" onmouseout="this.style.color='rgba(26,5,8,.5)';this.style.borderColor='rgba(26,5,8,.2)'">
-        Lumière Naturelle <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="projects/bois-lumiere.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(26,5,8,.5);border:1px solid rgba(26,5,8,.2);padding:6px 14px;transition:all .3s;text-decoration:none" onmouseover="this.style.color='#440D15';this.style.borderColor='#440D15'" onmouseout="this.style.color='rgba(26,5,8,.5)';this.style.borderColor='rgba(26,5,8,.2)'">
-        Bois & Lumière <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href="projects/constellation.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(26,5,8,.5);border:1px solid rgba(26,5,8,.2);padding:6px 14px;transition:all .3s;text-decoration:none" onmouseover="this.style.color='#440D15';this.style.borderColor='#440D15'" onmouseout="this.style.color='rgba(26,5,8,.5)';this.style.borderColor='rgba(26,5,8,.2)'">
-        Constellation <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
+  <div class="sh reveal" style="align-items:baseline;gap:18px">
+    <span class="sl sl-d" data-ru="Портфолио" data-uz="Portfolio" data-en="Portfolio">Портфолио</span>
+    <h2 class="st st-d" data-ru="Выберите направление" data-uz="Yo'nalishni tanlang" data-en="Choose a category">Выберите направление</h2>
+  </div>
+  <style>
+  .dirs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:64px}
+  .dir{position:relative;display:block;height:460px;overflow:hidden}
+  .dir img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .dir:hover img{transform:scale(1.05)}
+  .dir-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:38px 36px;background:linear-gradient(to top,rgba(26,5,8,.9) 0%,rgba(26,5,8,.35) 55%,rgba(26,5,8,.1) 100%)}
+  .dir-c{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px}
+  .dir-t{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,3.6vw,3rem);color:#fff;line-height:1.05;margin-bottom:18px}
+  .dir-b{display:inline-flex;align-items:center;gap:8px;width:fit-content;border:1px solid rgba(255,255,255,.6);color:#fff;padding:11px 22px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
+  .dir:hover .dir-b{background:rgba(255,255,255,.12)}
+  .feat-h{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
+  @media(max-width:900px){.dirs{grid-template-columns:1fr;margin-bottom:44px}.dir{height:64vw;max-height:400px}.dir-ov{padding:26px 22px}}
+  </style>
+  <div class="dirs">
+    <a class="dir reveal" href="/dizajn-kvartir/">
+      <img src="images/projects/lumiere-naturelle.jpg" alt="Дизайн квартир в Ташкенте — DECOROOMS">
+      <div class="dir-ov">
+        <div class="dir-c" data-ru="4 проекта · от $8/м²" data-uz="4 loyiha · $8/m² dan" data-en="4 projects · from $8/m²">4 проекта · от $8/м²</div>
+        <div class="dir-t" data-ru="Дизайн квартир" data-uz="Kvartira dizayni" data-en="Apartment design">Дизайн квартир</div>
+        <span class="dir-b"><span data-ru="Смотреть" data-uz="Ko'rish" data-en="View">Смотреть</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+    </a>
+    <a class="dir reveal" href="/dizajn-domov/">
+      <img src="/images/uploads/chatgpt-image-17-июн.-2026-г.-18_47_52.jpg" alt="Дизайн домов в Ташкенте — DECOROOMS">
+      <div class="dir-ov">
+        <div class="dir-c" data-ru="2 проекта · от $22/м²" data-uz="2 loyiha · $22/m² dan" data-en="2 projects · from $22/m²">2 проекта · от $22/м²</div>
+        <div class="dir-t" data-ru="Дизайн домов" data-uz="Uy dizayni" data-en="House design">Дизайн домов</div>
+        <span class="dir-b"><span data-ru="Смотреть" data-uz="Ko'rish" data-en="View">Смотреть</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+    </a>
+  </div>
+  <div class="feat-h reveal">
+    <span class="sl sl-d" data-ru="Избранное" data-uz="Tanlangan" data-en="Featured">Избранное</span>
+    <h3 class="st st-d" style="font-size:clamp(1.5rem,2.6vw,2.1rem)" data-ru="Лучшие проекты" data-uz="Eng yaxshi loyihalar" data-en="Best projects">Лучшие проекты</h3>
   </div>
   <div class="proj-grid" id="projGrid">
     <!-- Карточки проектов подгружаются автоматически из projects.json -->
@@ -1097,7 +1117,7 @@ fetch('projects.json')
     const list=Array.isArray(data)?data:(data.projects||[]);
     // Сортировка по полю order, если оно есть
     list.sort((a,b)=>(a.order??99)-(b.order??99));
-    buildProjects(list);
+    buildProjects(list.slice(0,4));
   })
   .catch(()=>{
     const grid=document.getElementById('projGrid');
