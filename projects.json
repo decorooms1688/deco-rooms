@@ -1,7 +1,7 @@
 {
   "projects": [
     {
-      "title": "Résidence Dorée",
+      "title": "Золотая резиденция",
       "cover": "/images/uploads/chatgpt-image-17-июн.-2026-г.-18_47_52.jpg",
       "style": "Неоклассика",
       "area": 380,
@@ -11,7 +11,7 @@
       "category": "house"
     },
     {
-      "title": "Lumière Naturelle",
+      "title": "Естественный свет",
       "cover": "images/projects/lumiere-naturelle.jpg",
       "style": "Минимализм",
       "area": 107,
@@ -21,7 +21,7 @@
       "category": "apartment"
     },
     {
-      "title": "Bois & Lumière",
+      "title": "Дерево и свет",
       "cover": "images/projects/bois-lumiere.jpg",
       "style": "Органика",
       "area": 70,
@@ -31,7 +31,7 @@
       "category": "apartment"
     },
     {
-      "title": "Constellation",
+      "title": "Созвездие",
       "cover": "/images/uploads/geofizika-29-.jpg",
       "style": "Современная классика",
       "area": 285,
@@ -42,7 +42,7 @@
     },
     {
       "order": 99,
-      "title": "Noir & Corail",
+      "title": "Чёрный коралл",
       "cover": "/images/uploads/black-pink-2-.jpg",
       "style": "Dark Contemporary ",
       "area": 70,
@@ -55,7 +55,7 @@
     },
     {
       "order": 99,
-      "title": "Minuit Rouge",
+      "title": "Красная полночь",
       "cover": "/images/uploads/black-red-8-.jpg",
       "style": "Noir Minimal",
       "area": 75,
