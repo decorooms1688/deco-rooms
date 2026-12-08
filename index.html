@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<link rel="canonical" href="https://deco-rooms.uz/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="DECOROOMS — Interior Design Studio. Дизайн интерьера и экстерьера в Ташкенте.">
@@ -165,6 +166,10 @@ nav.scrolled{
   font-weight:300;line-height:1.04;letter-spacing:-.01em;margin-bottom:24px;
 }
 .hero-h em{font-style:italic;color:var(--w60)}
+.hero-h2{font-size:clamp(2.4rem,5.6vw,5.2rem)}
+.hero-sub2{max-width:none!important;font-size:.95rem;color:rgba(255,255,255,.85);margin-bottom:28px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.hero-btns a{flex:1 1 100%;justify-content:center}.hero-c{bottom:150px!important}}
 .hero-sub{
   font-size:.88rem;font-weight:300;letter-spacing:.04em;
   color:var(--w60);max-width:360px;line-height:1.65;
@@ -589,8 +594,12 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
   <div class="hero-ov"></div>
   <div class="hero-c">
     <div class="eyebrow" data-ru="Дизайн интерьера и экстерьера · Ташкент" data-uz="Interer va eksterer dizayni · Toshkent" data-en="Interior &amp; Exterior Design · Tashkent">Дизайн интерьера и экстерьера · Ташкент</div>
-    <h1 class="hero-h" data-ru="Пространства,<br>которые <em>чувствуют</em>" data-uz="Siz his<br>qiladigan <em>muhit</em>" data-en="Spaces that<br>you <em>feel</em>">Пространства,<br>которые <em>чувствуют</em></h1>
-    <p class="hero-sub" data-ru="Создаём уникальные интерьеры, отражающие вашу личность и образ жизни" data-uz="Sizning shaxsiyatingiz va turmush tarzingizni aks ettiruvchi noyob interierlar yaratamiz" data-en="We create unique spaces that reflect your personality and way of living">Создаём уникальные интерьеры, отражающие вашу личность и образ жизни</p>
+    <h1 class="hero-h hero-h2" data-ru="Дизайн-проект квартиры<br>и дома <em>в Ташкенте</em>" data-uz="Toshkentda kvartira<br>va uy <em>dizayn loyihasi</em>" data-en="Apartment &amp; house<br>design <em>in Tashkent</em>">Дизайн-проект квартиры<br>и дома <em>в Ташкенте</em></h1>
+    <p class="hero-sub hero-sub2" data-ru="от $10 за м² · 17 лет опыта · бесплатная консультация" data-uz="m² uchun $10 dan · 17 yillik tajriba · bepul maslahat" data-en="from $10 per m² · 17 years of experience · free consultation">от $10 за м² · 17 лет опыта · бесплатная консультация</p>
+    <div class="hero-btns">
+      <a href="#calc" class="btn-w" data-ru="Рассчитать стоимость" data-uz="Narxni hisoblash" data-en="Calculate the price">Рассчитать стоимость</a>
+      <a href="https://t.me/+998903533933" class="btn-o" data-ru="Написать в Telegram" data-uz="Telegramga yozish" data-en="Message on Telegram">Написать в Telegram</a>
+    </div>
   </div>
   <div class="scroll-cue">
     <div class="s-line"></div>
@@ -598,6 +607,53 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
   </div>
 </section>
 
+
+<!-- ═══════════════════ PORTFOLIO ═══════════════════ -->
+<section class="portfolio" id="portfolio">
+  <div class="sh reveal" style="align-items:baseline;gap:18px">
+    <span class="sl sl-d" data-ru="Портфолио" data-uz="Portfolio" data-en="Portfolio">Портфолио</span>
+    <h2 class="st st-d" data-ru="Выберите направление" data-uz="Yo'nalishni tanlang" data-en="Choose a category">Выберите направление</h2>
+  </div>
+  <style>
+  .dirs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:64px}
+  .dir{position:relative;display:block;height:460px;overflow:hidden}
+  .dir img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+  .dir:hover img{transform:scale(1.05)}
+  .dir-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:38px 36px;background:linear-gradient(to top,rgba(26,5,8,.9) 0%,rgba(26,5,8,.35) 55%,rgba(26,5,8,.1) 100%)}
+  .dir-c{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px}
+  .dir-t{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,3.6vw,3rem);color:#fff;line-height:1.05;margin-bottom:18px}
+  .dir-b{display:inline-flex;align-items:center;gap:8px;width:fit-content;border:1px solid rgba(255,255,255,.6);color:#fff;padding:11px 22px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
+  .dir:hover .dir-b{background:rgba(255,255,255,.12)}
+  .feat-h{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
+  @media(max-width:900px){.dirs{grid-template-columns:1fr;margin-bottom:44px}.dir{height:64vw;max-height:400px}.dir-ov{padding:26px 22px}}
+  </style>
+  <div class="dirs">
+    <a class="dir reveal" href="/dizajn-kvartir/">
+      <img src="images/projects/lumiere-naturelle.jpg" alt="Дизайн квартир в Ташкенте — DECOROOMS">
+      <div class="dir-ov">
+        <div class="dir-c" data-ru="4 проекта · от $10/м²" data-uz="4 loyiha · $10/m² dan" data-en="4 projects · from $10/m²">4 проекта · от $10/м²</div>
+        <div class="dir-t" data-ru="Дизайн квартир" data-uz="Kvartira dizayni" data-en="Apartment design">Дизайн квартир</div>
+        <span class="dir-b"><span data-ru="Смотреть" data-uz="Ko'rish" data-en="View">Смотреть</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+    </a>
+    <a class="dir reveal" href="/dizajn-domov/">
+      <img src="/images/uploads/chatgpt-image-17-июн.-2026-г.-18_47_52.jpg" alt="Дизайн домов в Ташкенте — DECOROOMS">
+      <div class="dir-ov">
+        <div class="dir-c" data-ru="2 проекта · от $22/м²" data-uz="2 loyiha · $22/m² dan" data-en="2 projects · from $22/m²">2 проекта · от $22/м²</div>
+        <div class="dir-t" data-ru="Дизайн домов" data-uz="Uy dizayni" data-en="House design">Дизайн домов</div>
+        <span class="dir-b"><span data-ru="Смотреть" data-uz="Ko'rish" data-en="View">Смотреть</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </div>
+    </a>
+  </div>
+  <div class="feat-h reveal">
+    <span class="sl sl-d" data-ru="Избранное" data-uz="Tanlangan" data-en="Featured">Избранное</span>
+    <h3 class="st st-d" style="font-size:clamp(1.5rem,2.6vw,2.1rem)" data-ru="Лучшие проекты" data-uz="Eng yaxshi loyihalar" data-en="Best projects">Лучшие проекты</h3>
+  </div>
+  <div class="proj-grid" id="projGrid">
+    <!-- Карточки проектов подгружаются автоматически из projects.json -->
+  </div>
+
+</section>
 
 <!-- ═══════════════════ VIDEO ═══════════════════ -->
 <style>
@@ -860,53 +916,6 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
 })();
 </script>
 
-<!-- ═══════════════════ PORTFOLIO ═══════════════════ -->
-<section class="portfolio" id="portfolio">
-  <div class="sh reveal" style="align-items:baseline;gap:18px">
-    <span class="sl sl-d" data-ru="Портфолио" data-uz="Portfolio" data-en="Portfolio">Портфолио</span>
-    <h2 class="st st-d" data-ru="Выберите направление" data-uz="Yo'nalishni tanlang" data-en="Choose a category">Выберите направление</h2>
-  </div>
-  <style>
-  .dirs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:64px}
-  .dir{position:relative;display:block;height:460px;overflow:hidden}
-  .dir img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
-  .dir:hover img{transform:scale(1.05)}
-  .dir-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:38px 36px;background:linear-gradient(to top,rgba(26,5,8,.9) 0%,rgba(26,5,8,.35) 55%,rgba(26,5,8,.1) 100%)}
-  .dir-c{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:10px}
-  .dir-t{font-family:var(--serif);font-weight:300;font-size:clamp(2rem,3.6vw,3rem);color:#fff;line-height:1.05;margin-bottom:18px}
-  .dir-b{display:inline-flex;align-items:center;gap:8px;width:fit-content;border:1px solid rgba(255,255,255,.6);color:#fff;padding:11px 22px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
-  .dir:hover .dir-b{background:rgba(255,255,255,.12)}
-  .feat-h{display:flex;align-items:baseline;gap:18px;margin-bottom:26px}
-  @media(max-width:900px){.dirs{grid-template-columns:1fr;margin-bottom:44px}.dir{height:64vw;max-height:400px}.dir-ov{padding:26px 22px}}
-  </style>
-  <div class="dirs">
-    <a class="dir reveal" href="/dizajn-kvartir/">
-      <img src="images/projects/lumiere-naturelle.jpg" alt="Дизайн квартир в Ташкенте — DECOROOMS">
-      <div class="dir-ov">
-        <div class="dir-c" data-ru="4 проекта · от $10/м²" data-uz="4 loyiha · $10/m² dan" data-en="4 projects · from $10/m²">4 проекта · от $10/м²</div>
-        <div class="dir-t" data-ru="Дизайн квартир" data-uz="Kvartira dizayni" data-en="Apartment design">Дизайн квартир</div>
-        <span class="dir-b"><span data-ru="Смотреть" data-uz="Ko'rish" data-en="View">Смотреть</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
-    </a>
-    <a class="dir reveal" href="/dizajn-domov/">
-      <img src="/images/uploads/chatgpt-image-17-июн.-2026-г.-18_47_52.jpg" alt="Дизайн домов в Ташкенте — DECOROOMS">
-      <div class="dir-ov">
-        <div class="dir-c" data-ru="2 проекта · от $22/м²" data-uz="2 loyiha · $22/m² dan" data-en="2 projects · from $22/m²">2 проекта · от $22/м²</div>
-        <div class="dir-t" data-ru="Дизайн домов" data-uz="Uy dizayni" data-en="House design">Дизайн домов</div>
-        <span class="dir-b"><span data-ru="Смотреть" data-uz="Ko'rish" data-en="View">Смотреть</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-      </div>
-    </a>
-  </div>
-  <div class="feat-h reveal">
-    <span class="sl sl-d" data-ru="Избранное" data-uz="Tanlangan" data-en="Featured">Избранное</span>
-    <h3 class="st st-d" style="font-size:clamp(1.5rem,2.6vw,2.1rem)" data-ru="Лучшие проекты" data-uz="Eng yaxshi loyihalar" data-en="Best projects">Лучшие проекты</h3>
-  </div>
-  <div class="proj-grid" id="projGrid">
-    <!-- Карточки проектов подгружаются автоматически из projects.json -->
-  </div>
-
-</section>
-
 <!-- ═══════════════════ ABOUT ═══════════════════ -->
 <div class="about" id="about">
   <div class="reveal">
@@ -1054,10 +1063,8 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
 
 <script>
 // Loader
-window.addEventListener('load',()=>{
-  setTimeout(()=>document.getElementById('loader').classList.add('out'),1900);
-  setTimeout(()=>{const l=document.getElementById('loader');if(l)l.remove()},2900);
-});
+(function(){function hide(){const l=document.getElementById('loader');if(!l)return;l.classList.add('out');setTimeout(()=>l.remove(),600);}
+if(document.readyState!=='loading')setTimeout(hide,250);else document.addEventListener('DOMContentLoaded',()=>setTimeout(hide,250));})();
 
 // Nav scroll
 const nav=document.getElementById('nav');
@@ -1157,13 +1164,19 @@ if(window.netlifyIdentity){
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(0,0,0,0.25);
 }
+.mbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;gap:8px}
+.mbar a{flex:1;text-align:center;padding:14px 0;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.mb-call{background:#1a1a1a;color:#fff}.mb-tg{background:#229ED9;color:#fff}
+
 @media (max-width: 768px) {
+  .mbar{display:flex}
   .mobile-call-btn {
-    display: block;
+    display: none;
   }.tg-float {
     bottom: 84px !important;
   }
 }
 </style>
-<a href="tel:+998903533933" class="mobile-call-btn">Позвонить</a></body>
+<div class="mbar"><a href="tel:+998903533933" class="mb-call">Позвонить</a><a href="https://t.me/+998903533933" class="mb-tg">Telegram</a></div>
+</body>
 </html>
