@@ -508,6 +508,22 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
   .card:nth-child(n){height:220px}
 }
 @media(max-width:600px){.nav-blog{display:none}}
+.burger{display:none;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.18);color:#fff;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:5px;padding:0}
+.burger span{display:block;width:20px;height:1.5px;background:#fff;transition:transform .3s,opacity .3s}
+.mnav{position:fixed;inset:0;z-index:100000;background:rgba(43,8,13,.98);display:flex;flex-direction:column;justify-content:center;padding:90px 34px 40px;opacity:0;pointer-events:none;transition:opacity .35s}
+.mnav.open{opacity:1;pointer-events:auto}
+.mnav a.mi{font-family:'Cormorant Garamond',Georgia,serif;font-size:2rem;font-weight:300;color:#fff;text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.mnav .mx{position:absolute;top:22px;right:22px;width:46px;height:46px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:1.6rem;cursor:pointer}
+.mnav .mlang{display:flex;gap:18px;margin-top:26px}
+.mnav .mlang button{background:none;border:0;color:rgba(255,255,255,.7);font-size:.85rem;letter-spacing:.14em;cursor:pointer;padding:6px 0}
+.mnav .mtel{color:#fff;margin-top:18px;font-size:1.05rem;text-decoration:none}
+.mnav .mcta{display:block;text-align:center;margin-top:22px;background:#fff;color:#440D15;padding:16px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+@media(max-width:768px){
+  .nav-right>*:not(.burger){display:none!important}
+  .burger{display:flex}
+  nav img{height:64px!important}
+}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": "https://deco-rooms.uz/#studio", "name": "DECOROOMS", "alternateName": "Студия дизайна интерьера DECOROOMS", "description": "Дизайн-проекты квартир и домов в Ташкенте: планировка, 3D-визуализация, рабочие чертежи, смета, авторский надзор. 17 лет опыта.", "url": "https://deco-rooms.uz/", "logo": "https://deco-rooms.uz/images/projects/lumiere-naturelle.jpg", "image": "https://deco-rooms.uz/images/projects/lumiere-naturelle.jpg", "telephone": "+998903533933", "email": "ibragimovbekzod1688@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Ташкент", "addressCountry": "UZ"}, "areaServed": "Ташкент", "priceRange": "$$", "openingHours": "Mo-Su 10:00-23:00", "sameAs": ["https://www.instagram.com/the_decorooms_studio__/", "https://t.me/+998903533933"]}</script>
 </head>
@@ -578,8 +594,21 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
     </div>
     <a href="tel:+998903533933" class="nav-tel">+998 90 353 39 33</a>
     <a href="#calc" class="nav-cta" data-ru="Связаться" data-uz="Bog'lanish" data-en="Enquire">Связаться</a>
+    <button class="burger" type="button" aria-label="Меню" onclick="document.getElementById('mnav').classList.add('open')"><span></span><span></span><span></span></button>
   </div>
 </nav>
+<div class="mnav" id="mnav" onclick="if(event.target.tagName==='A')this.classList.remove('open')">
+  <button class="mx" type="button" aria-label="Закрыть" onclick="document.getElementById('mnav').classList.remove('open')">×</button>
+  <a class="mi" href="#portfolio" data-ru="Портфолио" data-uz="Portfolio" data-en="Portfolio">Портфолио</a>
+  <a class="mi" href="/dizajn-kvartir/" data-ru="Дизайн квартир" data-uz="Kvartira dizayni" data-en="Apartment design">Дизайн квартир</a>
+  <a class="mi" href="/dizajn-domov/" data-ru="Дизайн домов" data-uz="Uy dizayni" data-en="House design">Дизайн домов</a>
+  <a class="mi" href="#pricing" data-ru="Цены" data-uz="Narxlar" data-en="Prices">Цены</a>
+  <a class="mi" href="/blog/" data-ru="Блог" data-uz="Blog" data-en="Blog">Блог</a>
+  <div class="mlang"><button type="button" onclick="setLang('ru')">RU</button><button type="button" onclick="setLang('uz')">UZ</button><button type="button" onclick="setLang('en')">EN</button></div>
+  <a class="mtel" href="tel:+998903533933">+998 90 353 39 33</a>
+  <a class="mcta" href="#calc" data-ru="Рассчитать стоимость" data-uz="Narxni hisoblash" data-en="Calculate price">Рассчитать стоимость</a>
+</div>
+
 
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <section class="hero">
