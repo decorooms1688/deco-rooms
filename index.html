@@ -677,8 +677,20 @@ footer{background:var(--dark3);color:var(--w60);padding:58px 52px 32px}
     </a>
   </div>
   <div class="feat-h reveal">
-    <span class="sl sl-d" data-ru="Избранное" data-uz="Tanlangan" data-en="Featured">Избранное</span>
-    <h3 class="st st-d" style="font-size:clamp(1.5rem,2.6vw,2.1rem)" data-ru="Лучшие проекты" data-uz="Eng yaxshi loyihalar" data-en="Best projects">Лучшие проекты</h3>
+    <span class="sl sl-d" data-ru="Проекты" data-uz="Loyihalar" data-en="Projects">Проекты</span>
+    <h3 class="st st-d" style="font-size:clamp(1.5rem,2.6vw,2.1rem)" data-ru="Наши проекты" data-uz="Bizning loyihalar" data-en="Our projects">Наши проекты</h3>
+  </div>
+  <style>
+  .pf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 26px}
+  .pf-tab{background:none;border:1px solid rgba(26,5,8,.22);color:var(--dark);font-family:var(--sans);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:11px 20px;cursor:pointer;transition:background .3s,color .3s}
+  .pf-tab b{font-weight:400;opacity:.55;margin-left:6px}
+  .pf-tab.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+  @media(max-width:600px){.pf-tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.pf-tabs::-webkit-scrollbar{display:none}.pf-tab{flex:none;padding:10px 16px}}
+  </style>
+  <div class="pf-tabs reveal" id="pfTabs">
+    <button type="button" class="pf-tab on" data-f="all"><span data-ru="Все" data-uz="Barchasi" data-en="All">Все</span><b></b></button>
+    <button type="button" class="pf-tab" data-f="apartment"><span data-ru="Квартиры" data-uz="Kvartiralar" data-en="Apartments">Квартиры</span><b></b></button>
+    <button type="button" class="pf-tab" data-f="house"><span data-ru="Дома" data-uz="Uylar" data-en="Houses">Дома</span><b></b></button>
   </div>
   <div class="proj-grid" id="projGrid">
     <!-- Карточки проектов подгружаются автоматически из projects.json -->
@@ -1193,7 +1205,10 @@ fetch('projects.json')
     const list=Array.isArray(data)?data:(data.projects||[]);
     // Сортировка по полю order, если оно есть
     list.sort((a,b)=>(a.order??99)-(b.order??99));
-    buildProjects(list.slice(0,4));
+    const tabs=document.querySelectorAll('#pfTabs .pf-tab');
+    tabs.forEach(t=>{const f=t.dataset.f;const n=f==='all'?list.length:list.filter(p=>p.category===f).length;t.querySelector('b').textContent=n;if(!n&&f!=='all')t.style.display='none';
+      t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('on',x===t));buildProjects(f==='all'?list:list.filter(p=>p.category===f));});});
+    buildProjects(list);
   })
   .catch(()=>{
     const grid=document.getElementById('projGrid');
